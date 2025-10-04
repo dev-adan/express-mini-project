@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-zinc-900 text-white flex flex-col items-center p-6">
+
+  <!-- Profile Card -->
+  <div class="relative bg-zinc-800 shadow-lg rounded-xl p-8 w-full max-w-2xl flex flex-col gap-6">
+
+    <!-- Logout -->
+    <a href="/logout"
+      class="absolute top-6 right-6 text-sm text-zinc-400 hover:text-zinc-200 transition-colors duration-200">
+      Logout
+    </a>
+
+    <!-- Profile Header -->
+    <div class="flex items-center gap-4">
+      <div class="relative group">
+        <img src="/images/uploads/<%= user.profilepic %>" 
+             alt="Profile Picture" 
+             class="w-20 h-20 rounded-full border-2 border-zinc-700 object-cover" />
+
+        <!-- Change Picture Button -->
+        <a href="/profile/upload"
+           class="absolute inset-0 flex items-center justify-center bg-black/60 text-xs text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+          Change
+        </a>
+      </div>
+
+      <div>
+        <p class="text-zinc-400 text-lg">Hello,</p>
+        <h3 class="text-2xl font-semibold text-blue-400">
+          <%= user.email %>
+        </h3>
+      </div>
+    </div>
+
+    <!-- Section Title -->
+    <h2 class="text-lg font-medium text-zinc-200 border-b border-zinc-700 pb-2">
+      Create a New Post
+    </h2>
+
+    <!-- Post Form -->
+    <form action="/post" method="post" class="flex flex-col gap-4">
+      <textarea name="content" id="post" rows="5" placeholder="Write something inspiring..."
+        class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-4 text-white placeholder-zinc-500 focus:border-blue-500 focus:ring focus:ring-blue-500/20 outline-none resize-none"></textarea>
+
+      <button type="submit"
+        class="px-6 py-3 bg-blue-500 rounded-lg font-semibold hover:bg-blue-600 transition-colors duration-200 self-start">
+        Post
+      </button>
+    </form>
+  </div>
+
+  <!-- Posts Section -->
+  <div class="posts w-full max-w-2xl mt-12">
+    <h3 class="text-xl font-semibold mb-4 text-zinc-200">Your Posts</h3>
+
+    <div class="flex flex-col gap-4">
+      <% user.posts.reverse().forEach(function(post){ %>
+        <div
+          class="bg-zinc-800 border border-zinc-700 rounded-lg p-5 flex flex-col gap-3 hover:border-blue-500 transition-colors duration-200">
+
+          <!-- Post Header -->
+          <div class="flex items-center gap-2">
+            <span class="text-sm text-zinc-400">@<%= user.username %></span>
+            <span class="text-xs text-zinc-500">• <%= post.likes.length %> likes</span>
+          </div>
+
+          <!-- Post Content -->
+          <p class="text-zinc-200 leading-relaxed">
+            <%= post.content %>
+          </p>
+
+          <!-- Post Actions -->
+          <div class="flex gap-6 text-sm mt-2">
+            <a class="text-blue-400 hover:underline" href="/like/<%= post._id %>">
+              <%= post.likes.indexOf(user._id) === -1 ? "Like" : "Unlike" %>
+            </a>
+            <a href="/edit/<%= post._id %>"
+              class="text-zinc-400 hover:text-zinc-200 transition-colors">Edit</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+</body>
+
+</html>

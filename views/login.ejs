@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Miniproject</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-zinc-900 flex items-center justify-center text-white">
+
+    <!-- Login Card -->
+    <div class="bg-zinc-800 w-full max-w-md p-8 rounded-xl shadow-lg">
+
+        <!-- Title -->
+        <h1 class="text-2xl font-bold text-center mb-6">Login</h1>
+
+        <!-- Login Form -->
+        <form action="/login" method="post" class="flex flex-col gap-4">
+
+            <input
+                class="px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 placeholder-zinc-500 focus:border-blue-500 focus:ring focus:ring-blue-500/20 outline-none"
+                type="text" placeholder="Email" name="email" required>
+
+            <input
+                class="px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 placeholder-zinc-500 focus:border-blue-500 focus:ring focus:ring-blue-500/20 outline-none"
+                type="password" placeholder="Password" name="password" required>
+
+            <button
+                class="px-4 py-3 rounded-lg bg-blue-500 font-semibold hover:bg-blue-600 transition-colors duration-200"
+                type="submit">
+                Login
+            </button>
+        </form>
+
+        <!-- Footer Links -->
+        <p class="text-sm text-zinc-400 text-center mt-6">
+            Don’t have an account?
+            <a href="/register" class="text-blue-400 hover:underline">Register</a>
+        </p>
+
+    </div>
+
+</body>
+
+</html>
